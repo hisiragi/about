@@ -19,7 +19,7 @@ footer{flex-wrap:wrap;gap:16px}footer a[href^=mailto]{color:var(--pink);text-dec
 .grid a::before{content:'↗';float:right;color:var(--pink);font-size:16px}
 </style>
 <div id="boot" aria-hidden="true"><div id="track"><canvas id="runner" width="23" height="15"></canvas></div><b>LOADING...</b></div>
-<header id="top"><strong><span>♥</span> Hisiragi</strong><nav><a href="#about">About</a><a href="#works">Works</a><button id="mode" aria-label="昼と夜を切り替える">☀</button></nav></header>
+<header id="top"><strong><span>★</span> Hisiragi</strong><nav><a href="#about">About</a><a href="#works">Works</a><button id="mode" aria-label="昼と夜を切り替える">☀</button></nav></header>
 <article id="about"><canvas id="city"></canvas><main><b>✦ HELLO, WORLD!</b><h1 aria-label="Hisiragi"><canvas id="nameArt" width="43" height="9"></canvas></h1>
 <p>こんにちは、Hisiragiです。<br>Webサービスや動画編集ソフトを作っています。<br>最近の関心は、手元のPCで動くAIです。</p><a class="btn" href="#works">▶　作品を見る</a></main></article>
 <section id="works"><h2><span>✦</span> Works<small>制作・活動</small></h2><div class="grid"></div></section>
@@ -60,7 +60,7 @@ let y=h-25,k=m-10,f='#100f2a'
 for(let a=m-44;a<w;a+=13)box(a,y-14,1,14,f)
 box(m-44,y-15,w,2,f);box(m-44,y,w,30,f);box(m-46,y,w,2,'#ac739b');box(m-46,y+2,w,3,'#43335c')
 sprite(c,k,y-22,'..xx........xx/..xwx......xwx/..xwwxxxxxxwwx/.xwwwwwwwwwwwwx/.xwwwwwwwwwwwwx/xwwwwwwwwwwwwwwx/xwwwxwwwwwxwwwwx/xwwwxwwpwwxwwwwx/xwppwwwwwwwwppwx/.xwwwwwwwwwwwwx/..xssssssssssx/...xppppppppx/...xwwwywwwwx/..xwwwwwwwwwsx/..xwwwwwwwwwsx....xxx/..xwwwwwwwwwsx...xwwx/.xwwwwwwwwwwwsx..xwsx/.xwwwxwwxwwwwsx..xwsx/.xwswxwwxwwwssxxxwwsx/.xwswxwwxwwwsswwwssx/xwwwxwwwxwwwssssssx/xxxxxxxxxxxxxxxxxx',{x:f,w:'#fff4dc',s:'#c4add1',p:'#ff859d',y:'#ffbe49'})
-sprite(c,k+16,y-31,'.pp.pp/ppppppp/ppppppp/.ppppp/..ppp/...p',{p:'#ff9cad'})
+sprite(c,k+16,y-31,'...p.../...p.../..ppp../ppppppp/.ppppp./..ppp../.pp.pp./.p...p.',{p:'#ff9cad'})
 }
 onresize=draw;draw();mode.onclick=()=>{day=!day;mode.textContent=day?'☾':'☀';draw()}
 let dialog=document.querySelector('dialog')

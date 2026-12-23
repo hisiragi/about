@@ -47,14 +47,52 @@ else {
  loader.addEventListener('animationend',e=>{if(e.target===loader)finish()})
  setTimeout(finish,3000)
 }
-let day=false
+// Tachikawa, JST. Solve solar noon +/- hour angle at apparent sunrise/set.
+const DAY=86400000,JST=9*3600000,rad=Math.PI/180
+function solarEvent(midnight,sign){
+ const lat=35.714*rad,lon=139.408
+ let time=midnight+DAY*(sign<0 ? .25 : .75)
+ for(let i=0;i<3;i++){
+  const d=time/DAY-10957.5
+  const L=(280.46+.9856474*d)%360,M=(357.528+.9856003*d)*rad
+  const lambda=(L+1.915*Math.sin(M)+.020*Math.sin(2*M))*rad
+  const e=(23.439-.0000004*d)*rad
+  const dec=Math.asin(Math.sin(e)*Math.sin(lambda))
+  const ra=Math.atan2(Math.cos(e)*Math.sin(lambda),Math.cos(lambda))/rad
+  const eq=((L-ra+540)%360-180)*4
+  const angle=Math.acos((Math.sin(-.833*rad)-Math.sin(lat)*Math.sin(dec))/(Math.cos(lat)*Math.cos(dec)))/rad
+  time=midnight+(720+540-4*lon-eq+sign*4*angle)*60000
+ }
+ return Math.round(time)
+}
+function skyAt(now){
+ const midnight=Math.floor((now+JST)/DAY)*DAY-JST
+ const rise=solarEvent(midnight,-1),set=solarEvent(midnight,1)
+ const [start,end]=now<rise?[solarEvent(midnight-DAY,1),rise]:now<set?[rise,set]:[set,solarEvent(midnight+DAY,-1)]
+ return {sun:now>=rise&&now<set,progress:(now-start)/(end-start),end}
+}
+let day,phase,overrideUntil=0,clockTimer
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+function syncSky(){
+ clearTimeout(clockTimer)
+ const now=Date.now(),sky=skyAt(now)
+ if(now>=overrideUntil)day=sky.sun
+ phase=sky.progress
+ mode.textContent=day?'☾':'☀'
+ mode.title=mode.ariaLabel=(day?'夜':'昼')+'に切り替える（次の日の出・日没で自動に戻ります）'
+ draw()
+ clockTimer=setTimeout(syncSky,Math.min(sky.end-now,reduced.matches?60000:2000))
+}
 function draw(){
 let w=city.width=Math.round(city.clientWidth/3),h=city.height=Math.round(city.clientHeight/3),c=city.getContext('2d'),seed=78,R=n=>Math.floor((seed=seed*16807%2147483647)/2147483647*n),box=(x,y,a,b,f)=>{c.fillStyle=f;c.fillRect(x,y,a,b)}
 let g=c.createLinearGradient(0,0,0,h);(day?['#24558a','#418dbc','#91dce4','#ffcd99']:['#171842','#393074','#955493','#ff9781']).forEach((v,i)=>g.addColorStop(i*.29,v));box(0,0,w,h,g)
-let m=Math.floor(w*.79),t=w<254?h-88:Math.floor(h*.28),r=w<254?13:21
-for(let i=0;i<w*.4;i++){let a=R(w),b=R(h*.7);box(a,b,1,1,'#fffcef88');if(i%13==0){box(a-1,b,3,1,'#ffdfb6');box(a,b-2,1,5,'#ffdfb6')}}
-for(let d=r+10;d>=r;d-=5)for(let i=-d;i<=d;i++){let u=Math.round(Math.sqrt(d*d-i*i));box(m-u,t+i,2*u,1,d==r?'#fff3c3':'#ffd79718')}
-for(let i=0;i<21;i++){let a=R(w),b=t+R(46)-9;if(a<w*.53&&b<h*.62)continue;for(let j=0;j<7;j++)box(a+R(31)-20,b+R(6),R(31)+6,2,day?'#fff9e596':'#ffa7b559')}
+let m=Math.floor(w*.79),r=w<254?13:21
+const arc=Math.sin(phase*Math.PI),drift=reduced.matches?0:1.5*Math.sin(Date.now()/6000)
+const orbX=Math.round(w*(w<254 ? .21+.58*phase:.62+.29*phase))
+const t=Math.round((w<254?h-60-29*arc:h*(.63-.39*arc))+drift)
+for(let i=0;i<w*.4;i++){let a=R(w),b=R(h*.7);if(day)continue;box(a,b,1,1,'#fffcef88');if(i%13==0){box(a-1,b,3,1,'#ffdfb6');box(a,b-2,1,5,'#ffdfb6')}}
+for(let d=r+10;d>=r;d-=5)for(let i=-d;i<=d;i++){let u=Math.round(Math.sqrt(d*d-i*i));box(orbX-u,t+i,2*u,1,d==r?(day?'#ffe36e':'#fff3dc'):'#ffd79718')}
+for(let i=0;i<21;i++){let a=R(w),b=(w<254?h-88:Math.floor(h*.28))+R(46)-9;if(a<w*.53&&b<h*.62)continue;for(let j=0;j<7;j++)box(a+R(31)-20,b+R(6),R(31)+6,2,day?'#fff9e596':'#ffa7b559')}
 for(let z=0;z<3;z++)for(let a=-4;a<w;){let u=7+R(10)+z*4,b=h-15-R(39-z*7)+z*4,f=['#674887','#383365','#191b42'][z];box(a,b,u,h,f);box(a+3,b-3,5,4,f);if(R(3)==1){box(a+4,b-10,1,10,f);box(a+4,b-10,1,1,'#ff897d')}for(let i=a+2;i<a+u-2;i+=4)for(let j=b+3;j<h;j+=5)if(R(3))box(i,j,2,2,['#9983bf','#ffba90','#6266ab','#ffdf99'][R(4)]);a+=u+R(3)}
 let y=h-25,k=m-10,f='#100f2a'
 for(let a=m-44;a<w;a+=13)box(a,y-14,1,14,f)
@@ -62,7 +100,11 @@ box(m-44,y-15,w,2,f);box(m-44,y,w,30,f);box(m-46,y,w,2,'#ac739b');box(m-46,y+2,w
 sprite(c,k,y-22,'..xx........xx/..xwx......xwx/..xwwxxxxxxwwx/.xwwwwwwwwwwwwx/.xwwwwwwwwwwwwx/xwwwwwwwwwwwwwwx/xwwwxwwwwwxwwwwx/xwwwxwwpwwxwwwwx/xwppwwwwwwwwppwx/.xwwwwwwwwwwwwx/..xssssssssssx/...xppppppppx/...xwwwywwwwx/..xwwwwwwwwwsx/..xwwwwwwwwwsx....xxx/..xwwwwwwwwwsx...xwwx/.xwwwwwwwwwwwsx..xwsx/.xwwwxwwxwwwwsx..xwsx/.xwswxwwxwwwssxxxwwsx/.xwswxwwxwwwsswwwssx/xwwwxwwwxwwwssssssx/xxxxxxxxxxxxxxxxxx',{x:f,w:'#fff4dc',s:'#c4add1',p:'#ff859d',y:'#ffbe49'})
 sprite(c,k+16,y-31,'...p.../...p.../..ppp../ppppppp/.ppppp./..ppp../.pp.pp./.p...p.',{p:'#ffe36e'})
 }
-onresize=draw;draw();mode.onclick=()=>{day=!day;mode.textContent=day?'☾':'☀';draw()}
+mode.onclick=()=>{day=!day;overrideUntil=skyAt(Date.now()).end;syncSky()}
+onresize=syncSky
+document.addEventListener('visibilitychange',()=>document.hidden?clearTimeout(clockTimer):syncSky())
+window.addEventListener('pageshow',syncSky)
+syncSky()
 let dialog=document.querySelector('dialog')
 ;[['Sourcebook','企業やサービスの公式発表を追えるサイト','AI企業や研究機関などの情報源をまとめています。サービスごとのページから概要と最新のRSSを確認できます。','..xxxxxxx/.xwwwwwwwx/.xwccccwwx/.xwwwwwwwx/.xwccccwwx/.xwwwwwwwx/.xwccccwwx/.xwwwwwwwx/.xcccccccx/.xxxxxxxxx'],['Reel','Rustで開発している動画編集ソフト','素材を選び、タイムラインに並べ、プレビューで確認する。普段の編集作業で迷わず操作できるよう、画面配置や操作感を試しています。','.xxxxxxxxxx/.xwcwccwcwx/.xxxxxxxxxx/.xcccwccccx/.xcccwwcccx/.xcccwwwccx/.xcccwwcccx/.xcccwccccx/.xxxxxxxxxx/.xwcwccwcwx/.xxxxxxxxxx'],['ITFIS','AIやITのニュースを届けるメディア','生成AIの新モデルやテクノロジーの動きを記事で紹介しています。短い動画でニュースを伝える方法も試しています。','..xxxxxxxxx/..xcccccccx/..xwwwwwwwx/xxxwcccwcwx/xwxwcccwwwx/xwxwwwwwccx/xwxwcccccwx/xwxwwwwwwwx/.xxxxxxxxx']].forEach(([n,d,l,s],i)=>{let a=document.createElement(i===1?'button':'a');a.innerHTML='<canvas width="12" height="12"></canvas>'+n+'<p>'+d+'</p>';sprite(a.firstChild.getContext('2d'),0,1,s,{x:'#0d0e28',w:'#fff3db',c:['#83c8ff','#ff91a5','#ffcb70'][i]});if(i===1){
  a.onclick=()=>{dialog.firstChild.textContent=n;dialog.querySelector('p').textContent=l;dialog.showModal()}

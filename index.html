@@ -1,16 +1,21 @@
 <!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Hisiragi | Portfolio</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#14132e;color:#fff6e4;font:16px monospace;--pink:#ffabbb}header,main,footer,section{width:min(1080px,88%);margin:auto}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:26px}header{height:75px}a{color:inherit;text-decoration:none}header a:hover,footer a:hover{color:var(--pink)}strong{font-size:20px}strong span,h2 span{color:var(--pink)}button,.btn{color:inherit;background:none;font:bold 15px monospace;cursor:pointer;border:2px solid #817ba7;padding:10px 14px}button:hover,.btn:hover{transform:translateY(-3px);border-color:white}article{position:relative;isolation:isolate;height:clamp(540px,44vw,710px);border-block:3px solid #383458}canvas{image-rendering:pixelated}#city{position:absolute;inset:0;width:100%;height:100%;z-index:-1}main{padding-top:6%;text-shadow:2px 2px #201735}h1{margin:20px 0 6px}#nameArt{width:min(490px,45vw);filter:drop-shadow(0 6px #75497c)}p{line-height:1.95;font-family:sans-serif;font-weight:500}b{color:#ffd49a;letter-spacing:2px}.btn{display:inline-block;background:#ffadbc;border:3px solid #ffe1da;box-shadow:0 5px #9a526e;color:#231834;text-shadow:none;padding:12px 20px;margin-top:7px}section{padding:44px 0}h2{margin:0 0 26px;font-size:29px}small{color:#bbb6db;font-size:14px;margin-left:14px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.grid button{padding:22px;text-align:left;background:#242145;border:2px solid #514974;box-shadow:0 5px #090b22;font-size:21px}.grid canvas{width:52px;vertical-align:middle;margin-right:14px}.grid p{font-size:14px;color:#d9d6ed;margin-bottom:0}footer{padding:28px 0;border-top:2px solid #443e65}dialog{max-width:min(440px,90%);background:#252047;color:inherit;border:3px solid #ffafbe;padding:30px}dialog::backdrop{background:#080723bc}dialog a{text-decoration:underline}dialog button{display:block;margin-top:24px}
+*{box-sizing:border-box}body{margin:0;background:#14132e;color:#fff6e4;font:16px monospace;--pink:#ffabbb}header,main,footer,section{width:min(1080px,88%);margin:auto}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:26px}header{height:75px}a{color:inherit;text-decoration:none}header a:hover,footer a:hover{color:var(--pink)}strong{font-size:20px}strong span,h2 span{color:var(--pink)}button,.btn{color:inherit;background:none;font:bold 15px monospace;cursor:pointer;border:2px solid #817ba7;padding:10px 14px}button:hover,.btn:hover{transform:translateY(-3px);border-color:white}article{position:relative;isolation:isolate;height:clamp(540px,44vw,710px);border-block:3px solid #383458}canvas{image-rendering:pixelated}#city{position:absolute;inset:0;width:100%;height:100%;z-index:-1}main{padding-top:6%;text-shadow:2px 2px #201735}h1{margin:20px 0 6px}#nameArt{width:min(490px,45vw);filter:drop-shadow(0 6px #75497c)}p{line-height:1.95;font-family:sans-serif;font-weight:500}b{color:#ffd49a;letter-spacing:2px}.btn{display:inline-block;background:#ffadbc;border:3px solid #ffe1da;box-shadow:0 5px #9a526e;color:#231834;text-shadow:none;padding:12px 20px;margin-top:7px}section{padding:44px 0}h2{margin:0 0 26px;font-size:29px}small{color:#bbb6db;font-size:14px;margin-left:14px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.grid :is(button,a){display:block;font:bold 21px monospace;padding:22px;text-align:left;background:#242145;border:2px solid #514974;box-shadow:0 5px #090b22;font-size:21px}.grid canvas{width:52px;vertical-align:middle;margin-right:14px}.grid p{font-size:14px;color:#d9d6ed;margin-bottom:0}footer{padding:28px 0;border-top:2px solid #443e65}dialog{max-width:min(440px,90%);background:#252047;color:inherit;border:3px solid #ffafbe;padding:30px}dialog::backdrop{background:#080723bc}dialog a{text-decoration:underline}dialog button{display:block;margin-top:24px}
 @media(max-width:760px){.grid{grid-template-columns:1fr}nav{gap:14px;font-size:14px}header{gap:5px;height:64px}strong{font-size:16px}main{padding-top:48px}#nameArt{width:min(84vw,390px)}article{height:635px}main p{font-size:14px}section{padding:32px 0}small{font-size:12px}nav button{padding:6px}footer{font-size:13px}}
-#boot{position:fixed;inset:0;z-index:10;background:#171633;display:grid;place-content:center;text-align:center;animation:exit .25s 2.5s forwards;pointer-events:none}
+#boot{position:fixed;inset:0;z-index:10;background:#171633;display:grid;place-content:center;text-align:center;animation:exit .8s 1.48s ease-in-out forwards;pointer-events:none}
 #track{width:min(70vw,420px);height:100px;position:relative;border-bottom:4px solid #71618e}
-#runner{position:absolute;bottom:0;left:0;width:92px;animation:run 1.6s linear forwards}
+#runner{position:absolute;bottom:0;left:0;width:92px;animation:run 1.68s cubic-bezier(.25,.25,.55,1) forwards}
 #boot b{margin-top:22px;font-size:15px}
 @keyframes run{to{left:calc(100% - 92px)}}
+#boot>*{animation:recede .52s 1.42s ease-in-out forwards}
+@keyframes recede{to{opacity:0;transform:translateY(-8px)}}
 @keyframes exit{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){#boot{display:none}}
 footer{flex-wrap:wrap;gap:16px}footer a[href^=mailto]{color:var(--pink);text-decoration:underline;text-underline-offset:5px}
 @media(max-width:540px){footer a[href^=mailto]{order:-1;width:100%;font-size:16px}}
+.grid a:hover{transform:translateY(-3px);border-color:white}
+.grid a:focus-visible{outline:3px solid var(--pink);outline-offset:4px}
+.grid a::before{content:'↗';float:right;color:var(--pink);font-size:16px}
 </style>
 <div id="boot" aria-hidden="true"><div id="track"><canvas id="runner" width="23" height="15"></canvas></div><b>LOADING...</b></div>
 <header id="top"><strong><span>♥</span> Hisiragi</strong><nav><a href="#about">About</a><a href="#works">Works</a><button id="mode" aria-label="昼と夜を切り替える">☀</button></nav></header>
@@ -18,7 +23,7 @@ footer{flex-wrap:wrap;gap:16px}footer a[href^=mailto]{color:var(--pink);text-dec
 <p>こんにちは、Hisiragiです。<br>Webサービスや動画編集ソフトを作っています。<br>最近の関心は、手元のPCで動くAIです。</p><a class="btn" href="#works">▶　作品を見る</a></main></article>
 <section id="works"><h2><span>✦</span> Works<small>制作・活動</small></h2><div class="grid"></div></section>
 <footer>© Hisiragi<a href="mailto:hello@hisiragi.site">hello@hisiragi.site</a><a href="#top">↑ TOP</a></footer>
-<dialog><h2></h2><p></p><a href="https://itfis.net/">ITFISを開く ↗</a><button onclick="this.parentNode.close()">閉じる</button></dialog>
+<dialog><h2></h2><p></p><button onclick="this.parentNode.close()">閉じる</button></dialog>
 <script>
 const glyph={H:[17,17,17,31,17,17,17],i:[4,0,12,4,4,4,14],s:[0,0,15,16,14,1,30],r:[0,0,22,25,16,16,16],a:[0,0,14,1,15,17,15],g:[0,0,15,17,17,17,15,1,14]}
 let ctx=nameArt.getContext('2d'),x=0
@@ -34,8 +39,13 @@ sprite(rc,0,y+(k%2?4:5),'ww/.www/...www',pal)
 sprite(rc,2,y+10,['..ww..ss...ss.ww/wwww.ss.....ss.wwww','...wwss.....ssww/..wwwss.....sswww','....ssww..wwss/.....sswwwwss','...ssww....wwss/..ssww......wwss'][k],pal)
 }
 gallop()
-const timer=setInterval(gallop,85)
-setTimeout(()=>{clearInterval(timer);loader.style.animation='exit .22s forwards';setTimeout(()=>loader.remove(),240)},matchMedia('(prefers-reduced-motion: reduce)').matches?0:1600)
+if(matchMedia('(prefers-reduced-motion: reduce)').matches) loader.remove()
+else {
+ const timer=setInterval(gallop,85)
+ function finish(){clearInterval(timer);loader.remove()}
+ loader.addEventListener('animationend',e=>{if(e.target===loader)finish()})
+ setTimeout(finish,3000)
+}
 let day=false
 function draw(){
 let w=city.width=Math.round(city.clientWidth/3),h=city.height=Math.round(city.clientHeight/3),c=city.getContext('2d'),seed=78,R=n=>Math.floor((seed=seed*16807%2147483647)/2147483647*n),box=(x,y,a,b,f)=>{c.fillStyle=f;c.fillRect(x,y,a,b)}
@@ -53,10 +63,11 @@ sprite(c,k+16,y-31,'.pp.pp/ppppppp/ppppppp/.ppppp/..ppp/...p',{p:'#ff9cad'})
 }
 onresize=draw;draw();mode.onclick=()=>{day=!day;mode.textContent=day?'☾':'☀';draw()}
 let dialog=document.querySelector('dialog')
-;[['Sourcebook','企業やサービスの公式発表を追えるサイト','AI企業や研究機関などの情報源をまとめています。サービスごとのページから概要と最新のRSSを確認できます。','..xxxxxxx/.xwwwwwwwx/.xwccccwwx/.xwwwwwwwx/.xwccccwwx/.xwwwwwwwx/.xwccccwwx/.xwwwwwwwx/.xcccccccx/.xxxxxxxxx'],['Reel','Rustで開発している動画編集ソフト','素材を選び、タイムラインに並べ、プレビューで確認する。普段の編集作業で迷わず操作できるよう、画面配置や操作感を試しています。','.xxxxxxxxxx/.xwcwccwcwx/.xxxxxxxxxx/.xcccwccccx/.xcccwwcccx/.xcccwwwccx/.xcccwwcccx/.xcccwccccx/.xxxxxxxxxx/.xwcwccwcwx/.xxxxxxxxxx'],['ITFIS','AIやITのニュースを届けるメディア','生成AIの新モデルやテクノロジーの動きを記事で紹介しています。短い動画でニュースを伝える方法も試しています。','..xxxxxxxxx/..xcccccccx/..xwwwwwwwx/xxxwcccwcwx/xwxwcccwwwx/xwxwwwwwccx/xwxwcccccwx/xwxwwwwwwwx/.xxxxxxxxx']].forEach(([n,d,l,s],i)=>{let a=document.createElement('button');a.innerHTML='<canvas width="12" height="12"></canvas>'+n+'<p>'+d+'</p>';sprite(a.firstChild.getContext('2d'),0,1,s,{x:'#0d0e28',w:'#fff3db',c:['#83c8ff','#ff91a5','#ffcb70'][i]});a.onclick=()=>{dialog.firstChild.textContent=n;dialog.querySelector('p').textContent=l;let link=dialog.querySelector('a');link.hidden=i===1;
-if(i!==1){
+;[['Sourcebook','企業やサービスの公式発表を追えるサイト','AI企業や研究機関などの情報源をまとめています。サービスごとのページから概要と最新のRSSを確認できます。','..xxxxxxx/.xwwwwwwwx/.xwccccwwx/.xwwwwwwwx/.xwccccwwx/.xwwwwwwwx/.xwccccwwx/.xwwwwwwwx/.xcccccccx/.xxxxxxxxx'],['Reel','Rustで開発している動画編集ソフト','素材を選び、タイムラインに並べ、プレビューで確認する。普段の編集作業で迷わず操作できるよう、画面配置や操作感を試しています。','.xxxxxxxxxx/.xwcwccwcwx/.xxxxxxxxxx/.xcccwccccx/.xcccwwcccx/.xcccwwwccx/.xcccwwcccx/.xcccwccccx/.xxxxxxxxxx/.xwcwccwcwx/.xxxxxxxxxx'],['ITFIS','AIやITのニュースを届けるメディア','生成AIの新モデルやテクノロジーの動きを記事で紹介しています。短い動画でニュースを伝える方法も試しています。','..xxxxxxxxx/..xcccccccx/..xwwwwwwwx/xxxwcccwcwx/xwxwcccwwwx/xwxwwwwwccx/xwxwcccccwx/xwxwwwwwwwx/.xxxxxxxxx']].forEach(([n,d,l,s],i)=>{let a=document.createElement(i===1?'button':'a');a.innerHTML='<canvas width="12" height="12"></canvas>'+n+'<p>'+d+'</p>';sprite(a.firstChild.getContext('2d'),0,1,s,{x:'#0d0e28',w:'#fff3db',c:['#83c8ff','#ff91a5','#ffcb70'][i]});if(i===1){
+ a.onclick=()=>{dialog.firstChild.textContent=n;dialog.querySelector('p').textContent=l;dialog.showModal()}
+}else{
 let url=new URL(i===0?'https://サイト.top/':'https://itfis.net/');
 url.search=new URLSearchParams({utm_source:'hisiragi.site',utm_medium:'referral',utm_campaign:'portfolio',utm_content:n.toLowerCase()});
-link.href=url.href;link.textContent=n+'を開く ↗';link.target='_blank';link.rel='noopener'
-}dialog.showModal()};document.querySelector('.grid').append(a)})
+a.href=url.href;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',n+'（新しいタブで開く）')
+}document.querySelector('.grid').append(a)})
 </script></html>
